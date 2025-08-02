@@ -1,0 +1,113 @@
+<div style="text-align:center; padding:20px; background:#f9f9f9; border-radius:10px; max-width:500px; margin:auto;">
+
+  <h2>🔆 আপনার নামে মজার Meme বানান!</h2>
+
+  <input type="text" id="userName" placeholder="আপনার নাম লিখুন" style="padding:10px; width:80%; font-size:16px;">
+
+  <br><br>
+
+  <button onclick="generateMeme()" style="padding:10px 20px; font-size:16px; background:#007bff; color:white; border:none; border-radius:5px;">🔄 Meme বানান</button>
+
+  
+
+  <br><br>
+
+  <canvas id="memeCanvas" width="400" height="400" style="display:none; border:1px solid #ccc;"></canvas>
+
+  <br>
+
+  <a id="downloadBtn" style="display:none;" download="my-meme.png">
+
+    <button style="margin-top:10px; padding:10px 20px; background:#28a745; color:white; border:none; border-radius:5px;">⬇️ Download</button>
+
+  </a>
+
+  <br><br>
+
+  <div id="shareBtns" style="display:none;">
+
+    <p>👇 বন্ধুদের সঙ্গে শেয়ার করুন:</p>
+
+    <a id="fbShare" target="_blank"><button style="background:#3b5998; color:white; padding:10px 20px; border:none; border-radius:5px; margin:5px;">📘 Facebook</button></a>
+
+    <a id="waShare" target="_blank"><button style="background:#25D366; color:white; padding:10px 20px; border:none; border-radius:5px; margin:5px;">🟢 WhatsApp</button></a>
+
+  </div>
+
+</div>
+
+<script>
+
+function generateMeme() {
+
+  const name = document.getElementById("userName").value.trim();
+
+  if (!name) {
+
+    alert("নাম লিখুন!");
+
+    return;
+
+  }
+
+  const canvas = document.getElementById("memeCanvas");
+
+  const ctx = canvas.getContext("2d");
+
+  // background
+
+  ctx.fillStyle = "#fffbe6";
+
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // funny text
+
+  const funnyLines = [
+
+    "তুমি বাংলার হাসির মেশিন!",
+
+    "তুমি যত দেখছো, তার চেয়েও বেশি পাগল!",
+
+    "তোমার হাসি মানেই বাঁচার উৎস!",
+
+    "তুমি মেমের রাজা!",
+
+    "তুমি না থাকলে Facebook ফাঁকা!"
+
+  ];
+
+  const selectedLine = funnyLines[Math.floor(Math.random() * funnyLines.length)];
+
+  ctx.fillStyle = "#000";
+
+  ctx.font = "bold 20px sans-serif";
+
+  ctx.fillText(name + " – " + selectedLine, 20, 200, 360);
+
+  canvas.style.display = "block";
+
+  // download button
+
+  const imgURL = canvas.toDataURL("image/png");
+
+  const downloadLink = document.getElementById("downloadBtn");
+
+  downloadLink.href = imgURL;
+
+  downloadLink.style.display = "inline-block";
+
+  // share buttons
+
+  const shareText = encodeURIComponent(`${name} – ${selectedLine} 😂 দেখো তুমিও কী পেতে পারো!`);
+
+  const pageURL = encodeURIComponent("https://www.facebook.com/profile.php?id=61575235534020");
+
+  document.getElementById("fbShare").href = `https://www.facebook.com/sharer/sharer.php?u=${pageURL}&quote=${shareText}`;
+
+  document.getElementById("waShare").href = `https://api.whatsapp.com/send?text=${shareText}%20${pageURL}`;
+
+  document.getElementById("shareBtns").style.display = "block";
+
+}
+
+</script>
